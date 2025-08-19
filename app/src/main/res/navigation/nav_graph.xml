@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/kullaniciGirisi">
+
+    <fragment
+        android:id="@+id/kullaniciGirisi"
+        android:name="com.isaacer.acersosyalmedya.KullaniciGirisi"
+        android:label="fragment_kullanici_girisi"
+        tools:layout="@layout/fragment_kullanici_girisi" >
+        <action
+            android:id="@+id/action_kullaniciGirisi_to_feedFragment"
+            app:destination="@id/feedFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/feedFragment"
+        android:name="com.isaacer.acersosyalmedya.FeedFragment"
+        android:label="fragment_feed"
+        tools:layout="@layout/fragment_feed" >
+        <action
+            android:id="@+id/action_feedFragment_to_kullaniciGirisi"
+            app:destination="@id/kullaniciGirisi" />
+        <action
+            android:id="@+id/action_feedFragment_to_yuklemeFragment"
+            app:destination="@id/yuklemeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/yuklemeFragment"
+        android:name="com.isaacer.acersosyalmedya.YuklemeFragment"
+        android:label="fragment_yukleme"
+        tools:layout="@layout/fragment_yukleme" >
+        <action
+            android:id="@+id/action_yuklemeFragment_to_feedFragment"
+            app:destination="@id/feedFragment" />
+    </fragment>
+</navigation>
